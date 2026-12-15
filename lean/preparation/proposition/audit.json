@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第一个模数可为一，之后的模数严格更大。正性排除模数零，严格单调性排除重复模数。",
+      "clause": "positive-increasing-moduli",
+      "conclusion": "任给满足这些条件的模数列及后续指定的余数列，目标都要求存在一个实数对数密度。",
+      "definitions": "StrictMono 要求较大下标处模数严格较大。整个自然数域都提供下标，得到严格递增的无限序列。",
+      "dependencies": "只需自然数的序和 Mathlib 的 StrictMono 来表达此部分。原刊首段的严格不等号直接支持顺序条件。",
+      "hypotheses": "对所有下标的正性和整列的严格单调性是两项显式前提，覆盖稿件要求的正整数模数及递增顺序。",
+      "nonvacuity": "从二逐次加一得到合法无限序列，且其倒数和发散。可见题面覆盖无可求和性假设的模数列。",
+      "quantifiers": "全称量化整条自然数下标的模数列，并要求每个下标对应的值为正。稿件的第一个下标一对应 Lean 的零。",
+      "scope_and_credit": "原刊第 4 项以任意严格递增序列开始。把它用作模数列时，冻结稿按正模数的通常约定写出正性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模三的零余数类可由零、三或负三表示。模一时任意代表元都给出同一个类。",
+      "clause": "one-residue-per-modulus",
+      "conclusion": "每个模数的同余测试只使用该下标的一个整数值，故密度存在性覆盖所有单类选择。",
+      "definitions": "模数和被筛整数嵌入整数后，Int.ModEq 比较它们在固定模数下的同余关系。替换为同余的代表元会保留判定结果。",
+      "dependencies": "整数同余以正性假设下的模数来判定。自然数到整数的嵌入保持这里的数值，同余判定对代表元的选取不变。",
+      "hypotheses": "每个正模数给出一个模意义下的类。代表元可以是负数、零或超出标准代表区间的正数。",
+      "nonvacuity": "全取零代表元得到倍数筛。首个模数为三且取一也符合假设，它对四触发排除，体现对非零类的量化。",
+      "quantifiers": "在整条模数列之外还全称量化整数代表元列。对每一个下标，该函数恰给一个代表元，涵盖所有逐模选择。",
+      "scope_and_credit": "对应 Erdős 首段末句的逐模单类限制。E486 的多类构造由请求列为相关工作，超出此处单个代表元的输入范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模三选零类时，三在等号处被排除。模三选择余数一时，一虽同余但低于模数，四才是该类第一次触发排除的位置。零由正性条件移出求和。",
+      "clause": "inclusive-exclusion",
+      "conclusion": "过滤后的正整数恰是稿件给出的集合在截点内的成员，作为倒数和的求和对象。",
+      "definitions": "保留等价于对每个下标满足低于模数或不同余。取其否定得到存在一个模数至多等于该整数且同余。",
+      "dependencies": "原刊括号给出含等号的启用条件。Lean 保留谓词中的严格小于在等号处为假，此时结果由整数同余决定。",
+      "hypotheses": "候选整数须为正，每个模数须为正。同余和启用条件由同一模数下标给出，才能共同触发排除。",
+      "nonvacuity": "取模数三、四、五依次递增并都选零类，三会被第一个模数排除。若条件改为严格大于，三会保留。",
+      "quantifiers": "对每个候选正整数都检查所有下标。只要存在一个已启用且同余的下标，该整数就无法通过保留谓词。",
+      "scope_and_credit": "等号来自 Erdős 印刷第 167 页首段的括号。发布请求把不同的启用约定列为 E486 引文中的讨论，冻结稿采用原刊此处的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于截点的正整数也可入和。截点零和一属有限前缀，Lean 实数运算在这些点的总定义取值不影响趋于无穷的极限。",
+      "clause": "logarithmic-density-limit",
+      "conclusion": "Filter.Tendsto 从 atTop 到实数 d 的邻域滤子，正好表示稿件中归一化倒数和的实数极限存在。",
+      "definitions": "Finset.range 对截点加一，因此枚举零至截点。保留谓词选出正整数，有限和采用实数倒数，并由截点的自然对数归一化。",
+      "dependencies": "极限表达依赖 Mathlib 的有限和、实数自然对数与滤子收敛。全零类的倍数情形只提供原刊中的背景结果。",
+      "hypotheses": "对输入仍只要求模数正且严格递增，并逐模选一个类。求和只用保留下来的正整数，截点至少为二时除以正数。",
+      "nonvacuity": "模数二、三、四依次递增且全选零类时，只剩一。任意正截点的倒数和为一，归一化后趋于零，符合存在量词的取值范围。",
+      "quantifiers": "给定整条合法模数列和余数列以后存在实数密度值。极限沿所有趋向无穷的自然数截点取。",
+      "scope_and_credit": "原刊询问未排除整数的对数密度。冻结稿将该术语写为归一化倒数和的极限，请求将对应 Lean 形式化归于 Formal Conjectures 作者。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf959b90abc222a543f13861263c5b342e680a6335b7024a97f1804e16b10d00",
+  "repository": "lean4human/L4H-20261215-095241-91B2-SingleResidueAvoidanceHasLogarithmicDensity",
+  "reviewer_operation": "site-review-mRxh-xCyC2HPpWOeyzuCwKVqnyMNoN2q978W-d8u8ZY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读原刊印刷第 167 页第 4 项首段。开头给出严格递增序列，中段括号写着 “where only the integers ≥ nᵢ are excluded”，紧接的问题询问未被排除整数的对数密度是否总存在。段末写明 “one residue mod nᵢ for every nᵢ”。这几处共同确定了输入、排除对象、等号边界和所问极限。原刊开头称整数序列，冻结稿按正模数和正整数对数密度的通常约定展开。原刊的倍数定理提供动机。请求所列 E486 第 3 至 4 节的多余数反例超出此单余数命题的量词范围。稿件的两个语言版本与请求文本一致，Lean 目标与请求中的声明逐字一致。",
+  "source_digest": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3",
+  "target_id": "proposition"
+}

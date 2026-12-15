@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $1\\le n_1<n_2<\\cdots$ be an infinite sequence of positive integers.",
+      "id": "positive-increasing-moduli",
+      "lean_fragment": "    ∀ (moduli : ℕ → ℕ) (residues : ℕ → ℤ),\n      (∀ i, 0 < moduli i) → StrictMono moduli →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\ge1$, choose one residue class $a_i\\pmod{n_i}$.",
+      "id": "one-residue-per-modulus",
+      "lean_fragment": "    ∀ (moduli : ℕ → ℕ) (residues : ℕ → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exclude a positive integer $m$ if for some $i$ both $m\\ge n_i$ and $m\\equiv a_i\\pmod{n_i}$. The set of positive integers that survive is\n\n$$A=\\bigl\\{m\\in\\mathbb{Z}_{>0}:\\ \\forall i\\ge 1,\\ m<n_i\\ \\text{or}\\ m\\not\\equiv a_i\\pmod{n_i}\\bigr\\}.$$",
+      "id": "inclusive-exclusion",
+      "lean_fragment": "                    0 < m ∧\n                      ∀ i : ℕ, m < moduli i ∨\n                        ¬ Int.ModEq (moduli i : ℤ) (m : ℤ) (residues i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $A$ have logarithmic density for every such choice? Equivalently, does the following limit exist in $\\mathbb R$ as the integer cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in A\\\\1\\le m\\le x}}\\frac{1}{m}.$$",
+      "id": "logarithmic-density-limit",
+      "lean_fragment": "        ∃ d : ℝ,\n          Filter.Tendsto\n            (fun x : ℕ =>\n              Finset.sum\n                ((Finset.range (x + 1)).filter\n                  (fun m : ℕ =>\n                    0 < m ∧\n                      ∀ i : ℕ, m < moduli i ∨\n                        ¬ Int.ModEq (moduli i : ℤ) (m : ℤ) (residues i)))\n                (fun m : ℕ => (1 : ℝ) / (m : ℝ)) / Real.log (x : ℝ))\n            Filter.atTop (nhds d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4940e783b4ca6427438fd4e2ed79196e1e77cd28",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement specifies which positive integers survive and expresses the existence question as a limit of normalized reciprocal sums. Exclusion is active at equality with the modulus.",
+      "credit": "Paul Erdős posed the question in item 4 on printed page 167 of his 1995 paper. The publication request credits Thomas F. Bloom for cataloguing it as Erdős Problem 25 and the Formal Conjectures authors for the referenced Lean formulation.",
+      "motivation": "The paper recalls that sets of multiples can lack ordinary density even though they have logarithmic density. It asks whether that existence result extends to selecting one residue class for each modulus and starting exclusions at the modulus.",
+      "statement": "Let $1\\le n_1<n_2<\\cdots$ be an infinite sequence of positive integers. For each $i\\ge1$, choose one residue class $a_i\\pmod{n_i}$. Exclude a positive integer $m$ if for some $i$ both $m\\ge n_i$ and $m\\equiv a_i\\pmod{n_i}$. The set of positive integers that survive is\n\n$$A=\\bigl\\{m\\in\\mathbb{Z}_{>0}:\\ \\forall i\\ge 1,\\ m<n_i\\ \\text{or}\\ m\\not\\equiv a_i\\pmod{n_i}\\bigr\\}.$$\n\nMust $A$ have logarithmic density for every such choice? Equivalently, does the following limit exist in $\\mathbb R$ as the integer cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in A\\\\1\\le m\\le x}}\\frac{1}{m}.$$",
+      "title": "Erdős Problem 25 on logarithmic density after excluding one residue class per modulus"
+    },
+    "zh": {
+      "contribution": "冻结题面明确哪些正整数保留，并将密度存在性写为归一化倒数和的实数极限。排除条件从等于模数时生效。",
+      "credit": "Paul Erdős 于 1995 年在原刊印刷第 167 页第 4 项提出此问。发布请求将第 25 题的编目归于 Thomas F. Bloom，将所引 Lean 形式化归于 Formal Conjectures 作者。",
+      "motivation": "原刊先回顾倍数集合可能没有自然密度，却总有对数密度。随后追问，每个模数改为排除一个任意余数类，并从模数处开始排除时，剩余整数是否仍有对数密度。",
+      "statement": "设 $1\\le n_1<n_2<\\cdots$ 是无限严格递增的正整数列。对每个 $i\\ge1$，选定模 $n_i$ 的一个余数类 $a_i\\pmod{n_i}$。若存在某个 $i$ 使正整数 $m$ 同时满足 $m\\ge n_i$ 和 $m\\equiv a_i\\pmod{n_i}$，就排除 $m$。剩下的正整数组成集合\n\n$$A=\\bigl\\{m\\in\\mathbb{Z}_{>0}:\\ \\forall i\\ge 1,\\ m<n_i\\ \\text{或}\\ m\\not\\equiv a_i\\pmod{n_i}\\bigr\\}.$$\n\n对每种这样的选法，$A$ 的对数密度都存在吗？等价地，当整数截点 $x$ 趋于无穷时，下列极限是否存在于实数域中？\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in A\\\\1\\le m\\le x}}\\frac{1}{m}.$$",
+      "title": "Erdős 第 25 题逐模排除一个余数类后的对数密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-095241-91B2-SingleResidueAvoidanceHasLogarithmicDensity",
+  "review_scope": {
+    "boundary_cases": "低于模数时该模数无作用。等于模数时恰在所选类为零类时被该模数排除。求和允许正整数等于截点，且截点至少为二时自然对数为正。",
+    "correspondence": {
+      "conclusion": "对每个合法输入，存在一个实数，使归一化倒数和在自然数截点趋于无穷时收敛到它。",
+      "correspondence": "稿件的一基下标与 Lean 的零基下标相差一位。文中的排除条件是模数已启用且同余，Lean 的保留谓词取其否定并要求整数为正。有限求和的上界和实数极限也逐项对应。",
+      "definitions": "保留集由所有正整数中通过每个模数筛选的元素组成。在给定截点以内对保留下来的整数取倒数求和，再除以截点的自然对数。",
+      "hypotheses": "对任意无限严格递增的正模数列，每个模数各指定一个余数类。Lean 用自然数下标和整数代表元表达这两列。",
+      "reviewer": "site-review-mRxh-xCyC2HPpWOeyzuCwKVqnyMNoN2q978W-d8u8ZY",
+      "scope": "审核只覆盖原刊段末的单余数问题。请求把 E486 所引反例定位于多余数构造。要否证本目标，须在每个模数恰好一类且含等号启用的前提下构造极限不存在的输入。",
+      "source_statement": "直接核读 Er95-p167.png。印刷第 167 页第 4 项首段的括号规定被排除的整数必须大于或等于模数，段末明确提出每个模数只排除一个余数类的情形。发布请求将该页定位为 PDF 第 3 页。"
+    },
+    "dependencies": "Lean 文件导入 Mathlib。声明使用严格单调、整数同余、有限和、实数自然对数和滤子收敛。原刊中的倍数定理和请求所列现代文献提供背景，目标的假设由冻结声明给出。",
+    "domains": "原刊开头写作整数序列。这里按正模数的通常约定理解，冻结稿将该约定写明。正整数是筛选对象，自然数是截点，余数代表元为整数，极限值为实数。",
+    "nonvacuity": "例如取模数为 2、3、4 依次递增并全选零类，只有 1 保留，归一化倒数和趋于零。此例同时满足两项模数假设，展示了题面允许零密度。",
+    "preparer": "site-publication-4940e783b4ca6427438fd4e2ed79196e1e77cd28",
+    "reviewer": "site-review-mRxh-xCyC2HPpWOeyzuCwKVqnyMNoN2q978W-d8u8ZY",
+    "source_sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3",
+    "target_digest": "4f0301e0d060156de75e035d500da3082f842beb356a8a3cee8ee15c01395b12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 167, item 4, final sentence of the first paragraph. The activation rule is in the preceding question. Publisher PDF p. 3.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited 1995 article. Thomas F. Bloom indexes it as Erdős Problem 25. The Formal Conjectures authors supplied the fixed Lean statement.",
+    "revision": "4940e783b4ca6427438fd4e2ed79196e1e77cd28",
+    "sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3"
+  },
+  "source_digest": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3",
+  "sources": {
+    "README.md": {
+      "sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ (moduli : ℕ → ℕ) (residues : ℕ → ℤ),\n      (∀ i, 0 < moduli i) → StrictMono moduli →\n        ∃ d : ℝ,\n          Filter.Tendsto\n            (fun x : ℕ =>\n              Finset.sum\n                ((Finset.range (x + 1)).filter\n                  (fun m : ℕ =>\n                    0 < m ∧\n                      ∀ i : ℕ, m < moduli i ∨\n                        ¬ Int.ModEq (moduli i : ℤ) (m : ℤ) (residues i)))\n                (fun m : ℕ => (1 : ℝ) / (m : ℝ)) / Real.log (x : ℝ))\n            Filter.atTop (nhds d)\n)\n",
+    "state": "preparing",
+    "target_digest": "4f0301e0d060156de75e035d500da3082f842beb356a8a3cee8ee15c01395b12"
+  },
+  "target_id": "proposition"
+}
