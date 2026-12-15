@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4f0301e0d060156de75e035d500da3082f842beb356a8a3cee8ee15c01395b12",
-      "source": {
-        "revision": "4940e783b4ca6427438fd4e2ed79196e1e77cd28",
-        "path": "README.md",
-        "sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 167, item 4, final sentence of the first paragraph. The activation rule is in the preceding question. Publisher PDF p. 3.",
-        "prior_credit": "Paul Erdős posed the question in the cited 1995 article. Thomas F. Bloom indexes it as Erdős Problem 25. The Formal Conjectures authors supplied the fixed Lean statement."
-      },
       "reading": {
         "en": {
           "statement": "Let $1\\le n_1<n_2<\\cdots$ be an infinite sequence of positive integers. For each $i\\ge1$, choose one residue class $a_i\\pmod{n_i}$. Exclude a positive integer $m$ if for some $i$ both $m\\ge n_i$ and $m\\equiv a_i\\pmod{n_i}$. The set of positive integers that survive is\n\n$$A=\\bigl\\{m\\in\\mathbb{Z}_{>0}:\\ \\forall i\\ge 1,\\ m<n_i\\ \\text{or}\\ m\\not\\equiv a_i\\pmod{n_i}\\bigr\\}.$$\n\nMust $A$ have logarithmic density for every such choice? Equivalently, does the following limit exist in $\\mathbb R$ as the integer cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in A\\\\1\\le m\\le x}}\\frac{1}{m}.$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 25 题逐模排除一个余数类后的对数密度",
           "value": "形式化固定了单余数问题的启用边界与对数密度极限，便于核对证明或反例是否满足题设。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "低于模数时该模数无作用。等于模数时恰在所选类为零类时被该模数排除。求和允许正整数等于截点，且截点至少为二时自然对数为正。",
+        "correspondence": {
+          "conclusion": "对每个合法输入，存在一个实数，使归一化倒数和在自然数截点趋于无穷时收敛到它。",
+          "correspondence": "稿件的一基下标与 Lean 的零基下标相差一位。文中的排除条件是模数已启用且同余，Lean 的保留谓词取其否定并要求整数为正。有限求和的上界和实数极限也逐项对应。",
+          "definitions": "保留集由所有正整数中通过每个模数筛选的元素组成。在给定截点以内对保留下来的整数取倒数求和，再除以截点的自然对数。",
+          "hypotheses": "对任意无限严格递增的正模数列，每个模数各指定一个余数类。Lean 用自然数下标和整数代表元表达这两列。",
+          "reviewer": "site-review-mRxh-xCyC2HPpWOeyzuCwKVqnyMNoN2q978W-d8u8ZY",
+          "scope": "审核只覆盖原刊段末的单余数问题。请求把 E486 所引反例定位于多余数构造。要否证本目标，须在每个模数恰好一类且含等号启用的前提下构造极限不存在的输入。",
+          "source_statement": "直接核读 Er95-p167.png。印刷第 167 页第 4 项首段的括号规定被排除的整数必须大于或等于模数，段末明确提出每个模数只排除一个余数类的情形。发布请求将该页定位为 PDF 第 3 页。"
+        },
+        "dependencies": "Lean 文件导入 Mathlib。声明使用严格单调、整数同余、有限和、实数自然对数和滤子收敛。原刊中的倍数定理和请求所列现代文献提供背景，目标的假设由冻结声明给出。",
+        "domains": "原刊开头写作整数序列。这里按正模数的通常约定理解，冻结稿将该约定写明。正整数是筛选对象，自然数是截点，余数代表元为整数，极限值为实数。",
+        "evidence": {
+          "audit_sha256": "f8067fa56e00c2b6fbc4d8d45ee666797abfa6da1dd2be23e5c365b782404eca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf959b90abc222a543f13861263c5b342e680a6335b7024a97f1804e16b10d00"
+        },
+        "nonvacuity": "例如取模数为 2、3、4 依次递增并全选零类，只有 1 保留，归一化倒数和趋于零。此例同时满足两项模数假设，展示了题面允许零密度。",
+        "preparer": "site-publication-4940e783b4ca6427438fd4e2ed79196e1e77cd28",
+        "reviewer": "site-review-mRxh-xCyC2HPpWOeyzuCwKVqnyMNoN2q978W-d8u8ZY",
+        "source_sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3",
+        "target_digest": "4f0301e0d060156de75e035d500da3082f842beb356a8a3cee8ee15c01395b12"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 167, item 4, final sentence of the first paragraph. The activation rule is in the preceding question. Publisher PDF p. 3.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the cited 1995 article. Thomas F. Bloom indexes it as Erdős Problem 25. The Formal Conjectures authors supplied the fixed Lean statement.",
+        "revision": "4940e783b4ca6427438fd4e2ed79196e1e77cd28",
+        "sha256": "24ce795e51f1bd71b6611a1506965b8683633421eb6b9b93cbe3ba340d1fddc3"
+      },
+      "state": "ready",
+      "target_digest": "4f0301e0d060156de75e035d500da3082f842beb356a8a3cee8ee15c01395b12"
     }
   }
 }
